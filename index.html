@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محفظة بنك الخرطوم الاستثمارية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #111827;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 430px;
+            height: 100vh;
+            max-height: 932px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .top-red-bar {
+            width: 100%;
+            height: 5px;
+            background-color: #c8102e;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            overflow-y: auto;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .header-bar {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .header-title-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #c8102e;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .greeting-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .back-btn {
+            border: 1px solid #e5e7eb;
+            color: #374151;
+            background: #ffffff;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #login-screen {
+            padding: 20px;
+            justify-content: space-between;
+        }
+
+        .login-header {
+            text-align: center;
+            padding: 16px;
+            border: 2px solid #c8102e;
+            border-radius: 16px;
+            background-color: #ffffff;
+            margin-top: 10px;
+        }
+
+        .logo-box {
+            width: 65px;
+            height: 65px;
+            background-color: #c8102e;
+            color: #ffffff;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            margin: 0 auto 12px;
+            box-shadow: 0 6px 14px rgba(200, 16, 46, 0.25);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .login-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #1f2937;
+        }
+
+        .login-subtitle {
+            font-size: 13px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 15px;
+        }
+
+        .input-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+        }
+
+        .input-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .input-field-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .input-field-wrapper i.icon-left {
+            position: absolute;
+            right: 14px;
+            color: #9ca3af;
+            font-size: 15px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 42px 12px 14px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+            background: #f9fafb;
+            position: relative;
+            z-index: 0;
+            user-select: text;
+        }
+
+        select.input-field {
+            padding-right: 14px;
+        }
+
+        .input-field:focus {
+            border-color: #c8102e;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
+        }
+
+        .toggle-password {
+            position: absolute;
+            left: 14px;
+            cursor: pointer;
+            color: #9ca3af;
+            font-size: 14px;
+            z-index: 2;
+            padding: 5px;
+        }
+
+        .btn-red {
+            width: 100%;
+            background-color: #c8102e;
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(200, 16, 46, 0.25);
+            transition: background 0.2s;
+            text-align: center;
+        }
+
+        .btn-red:hover {
+            background-color: #a80d26;
+        }
+
+        .btn-join {
+            background-color: #c8102e;
+            color: #ffffff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            box-shadow: 0 2px 6px rgba(200, 16, 46, 0.2);
+        }
+
+        .btn-join:hover {
+            background-color: #a80d26;
+        }
+
+        .extra-options-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .option-box {
+            width: 100%;
+            padding: 10px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 12px;
+            color: #4b5563;
+            background: #f9fafb;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-footer {
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 10px;
+            padding: 12px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .login-footer a {
+            color: #c8102e;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .screen-content {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow-y: auto;
+        }
+
+        .top-icons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 14px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .top-icon-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            background: #ffffff;
+            padding: 10px 4px;
+            border-radius: 10px;
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .top-icon-item:hover {
+            border-color: #c8102e;
+            transform: translateY(-2px);
+        }
+
+        .top-icon-item i {
+            font-size: 18px;
+            color: #c8102e;
+        }
+
+        .top-icon-item span {
+            font-size: 11px;
+            font-weight: 700;
+            color: #374151;
+            text-align: center;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-label {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .profit-green {
+            color: #059669;
+            font-weight: 800;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        .stat-badge {
+            background: rgba(107, 114, 128, 0.1);
+            color: #6b7280;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f3f4f6;
+            border-radius: 12px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4b5563;
+            border: none;
+            background: transparent;
+            border-radius: 9px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab-btn.active {
+            background-color: #ffffff;
+            color: #c8102e;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .tab-view {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tab-view.active {
+            display: flex;
+        }
+
+        .data-item {
+            background: #ffffff;
+            border: 1px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .data-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        .data-sub {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        .deal-badge {
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        .badge-crystal { background: #e0f2fe; color: #0284c7; }
+        .badge-gold { background: #fef3c7; color: #d97706; }
+        .badge-silver { background: #f3f4f6; color: #4b5563; }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 4px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .setting-menu-item {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .setting-menu-item:hover {
+            border-color: #c8102e;
+            background: #fef2f2;
+        }
+
+        .setting-menu-item div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .setting-menu-item i.icon-main {
+            color: #c8102e;
+            font-size: 18px;
+        }
+
+        .footer-action {
+            padding: 16px;
+            border-top: 1px solid #f0f0f0;
+            background: #ffffff;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 340px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: #c8102e;
+            color: #ffffff;
+            padding: 12px;
+            font-weight: bold;
+        }
+
+        .modal-body {
+            padding: 20px 16px;
+            color: #374151;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .generated-info {
+            background: #f3f4f6;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: right;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .generated-info strong {
+            color: #c8102e;
+        }
+
+        .admin-item {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+            text-align: right;
+            font-size: 12px;
+        }
+
+        .withdraw-item {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- تنسيقات واجهة بنكك المضافة --- */
+        .top-header-bankak {
+            background: linear-gradient(180deg, #e10a14 0%, #b80c13 100%);
+            padding: 20px 16px;
+            width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-bar-bankak {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .page-title-bankak {
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .btn-back-bankak {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .logo-box-bankak {
+            text-align: center;
+            color: #ffffff;
+            user-select: none;
+        }
+
+        .logo-ar-bankak {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .logo-ar-bankak span { color: #f59e0b; }
+
+        .logo-en-bankak {
+            font-size: 1.8rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-top: -4px;
+        }
+
+        .logo-en-bankak span { color: #f59e0b; }
+
+        .form-section-bankak {
+            padding: 20px;
+            flex: 1;
+        }
+
+        .input-field-bankak {
+            width: 100%;
+            padding: 12px 40px 12px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+            color: #111827;
+            background: #ffffff;
+        }
+
+        .input-field-bankak:focus {
+            border-color: #e10a14;
+        }
+
+        .icon-right-bankak {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6b7280;
+        }
+
+        .btn-red-glossy {
+            width: 100%;
+            padding: 11px;
+            background: linear-gradient(180deg, #ed1c24 0%, #b80c13 100%);
+            border: 1px solid #99080e;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 3px 6px rgba(0,0,0,0.15);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .btn-group-bankak {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-group-bankak .btn-red-glossy {
+            flex: 1;
+        }
+
+        .btn-retry {
+            width: auto;
+            min-width: 130px;
+            padding: 8px 20px;
+            background: linear-gradient(180deg, #ed1c24 0%, #b80c13 100%);
+            border: 1px solid #99080e;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 3px 6px rgba(0,0,0,0.15);
+        }
+
+        .otp-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .timer-circle {
+            width: 48px;
+            height: 48px;
+            border: 3px solid #10b981;
+            border-top-color: transparent;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .timer-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .otp-info {
+            font-size: 0.82rem;
+            color: #6b7280;
+            margin-bottom: 16px;
+        }
+
+        .resend-link {
+            font-size: 0.8rem;
+            color: #6b7280;
+            text-decoration: underline;
+            cursor: pointer;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .loading-screen-bankak {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            width: 100%;
+            background: #ffffff;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .loading-spinner {
+            width: 56px;
+            height: 56px;
+            border: 5px solid #f3f4f6;
+            border-top: 5px solid #e10a14;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        .loading-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .loading-subtitle {
+            font-size: 0.88rem;
+            color: #dc2626;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .contact-card {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .contact-title {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-bottom: 10px;
+        }
+
+        .contact-number {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #e10a14;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .whatsapp-info {
+            font-size: 0.82rem;
+            color: #16a34a;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 6px;
+            padding-top: 8px;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .bottom-nav-bankak {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 12px 10px 20px;
+            background-color: #ffffff;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .nav-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            color: #9ca3af;
+            font-size: 0.75rem;
+        }
+
+        .icon-circle {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+
+        .icon-fb { background-color: #3b5998; }
+        .icon-help { background-color: #8cc63f; }
+        .icon-location { background-color: #e10a14; }
+        .icon-bok { background: linear-gradient(135deg, #8cc63f 50%, #009245 50%); }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="top-red-bar"></div>
+
+        <!-- شاشة تسجيل الدخول الرئيسي المحفظة -->
+        <div class="screen active" id="login-screen">
+            <div class="login-header">
+                <div class="logo-box" ondblclick="switchScreen('admin-screen')" title="اضغط مرتين للدخول كأدمن">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div class="login-title">محفظة بنك الخرطوم</div>
+                <div class="login-subtitle">مرحباً بك، يرجى إدخال بيانات حسابك للدخول</div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-box">
+                    <label class="input-label">رقم الحساب أو CIF (7 أرقام)</label>
+                    <div class="input-field-wrapper">
+                        <i class="fa-solid fa-user icon-left"></i>
+                        <input type="text" class="input-field" id="user-id" maxlength="7" placeholder="أدخل رقم الحساب (7 خانات)" oninput="validateAccInput(this)" autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="input-box">
+                    <label class="input-label">كلمة المرور</label>
+                    <div class="input-field-wrapper">
+                        <i class="fa-solid fa-lock icon-left"></i>
+                        <input type="password" class="input-field" id="user-pass" placeholder="أدخل كلمة المرور" autocomplete="current-password">
+                        <i class="fa-solid fa-eye toggle-password" onclick="togglePassVisibility('user-pass', this)"></i>
+                    </div>
+                </div>
+
+                <button class="btn-red" onclick="handleLogin()">تسجيل الدخول</button>
+
+                <div class="extra-options-container">
+                    <div class="option-box" onclick="switchScreen('forgot-pass-screen')">نسيت كلمة المرور؟</div>
+                </div>
+            </div>
+
+            <div class="login-footer">
+                ليس لديك حساب؟ <a onclick="switchScreen('register-screen')">افتح حساب جديد</a>
+            </div>
+        </div>
+
+        <!-- شاشة نسيت كلمة المرور -->
+        <div class="screen" id="forgot-pass-screen">
+            <div class="header-bar">
+                <button class="back-btn" onclick="switchScreen('login-screen')"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+                <div class="header-title-box">
+                    <i class="fa-solid fa-key"></i>
+                    <span>استعادة كلمة المرور</span>
+                </div>
+            </div>
+
+            <div class="screen-content">
+                <p style="font-size: 13px; color: #6b7280;">يرجى إدخال بياناتك المسجلة لإرسال كلمة المرور إلى بريدك الإلكتروني:</p>
+                <form onsubmit="handleForgotPassSubmit(event)" class="form-group" style="margin-top:0;">
+                    <div class="input-box">
+                        <label class="input-label">الاسم بالكامل</label>
+                        <input type="text" class="input-field" id="forgotName" required placeholder="أدخل اسمك المسجل">
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">رقم الحساب (7 أرقام)</label>
+                        <input type="text" class="input-field" id="forgotAcc" maxlength="7" oninput="validateAccInput(this)" required placeholder="مثال: 8392014">
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">البريد الإلكتروني</label>
+                        <input type="email" class="input-field" id="forgotEmail" required placeholder="example@mail.com">
+                    </div>
+
+                    <button type="submit" class="btn-red" style="margin-top: 10px;">إرسال طلب الاستعادة</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- شاشة لوحة تحكم الأدمن -->
+        <div class="screen" id="admin-screen">
+            <div class="header-bar">
+                <button class="back-btn" onclick="switchScreen('login-screen')"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+                <div class="header-title-box">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>إدارة استعادة الحسابات</span>
+                </div>
+            </div>
+
+            <div class="screen-content">
+                <p style="font-size: 12px; color: #6b7280;">طلبات استعادة كلمة المرور المعلقة والأجهزة:</p>
+                <div id="admin-requests-list"></div>
+            </div>
+        </div>
+
+        <!-- شاشة فتح حساب جديد -->
+        <div class="screen" id="register-screen">
+            <div class="header-bar">
+                <button class="back-btn" onclick="switchScreen('login-screen')"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+                <div class="header-title-box">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>فتح حساب جديد</span>
+                </div>
+            </div>
+
+            <div class="screen-content">
+                <form onsubmit="handleRegisterSubmit(event)" class="form-group" style="margin-top:0;">
+                    <div class="input-box">
+                        <label class="input-label">الاسم بالكامل</label>
+                        <input type="text" class="input-field" id="regName" required placeholder="أدخل الاسم الرباعي">
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">رقم الهاتف</label>
+                        <input type="tel" class="input-field" id="regPhone" required placeholder="09xxxxxxx">
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">البريد الإلكتروني</label>
+                        <input type="email" class="input-field" id="regEmail" required placeholder="example@mail.com">
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">رقم حسابك البنكي</label>
+                        <input type="text" class="input-field" id="regBankAcc" required placeholder="أدخل رقم الحساب">
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">نوع الحساب</label>
+                        <select class="input-field" id="regAccType">
+                            <option value="توفير">توفير</option>
+                            <option value="مميز">مميز</option>
+                            <option value="جاري">جاري</option>
+                            <option value="حسابات شركة">حسابات شركة</option>
+                        </select>
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">الفرع</label>
+                        <input type="text" class="input-field" id="regBranch" placeholder="مثال: الفرع الرئيسي" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">إثبات الهوية (صورة الشخصية/البطاقة)</label>
+                        <input type="file" class="input-field" accept="image/*" required style="padding: 8px;">
+                    </div>
+
+                    <button type="submit" class="btn-red" style="margin-top: 10px;">تقديم الاستمارة</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- شاشة الانتظار -->
+        <div class="screen" id="loading-screen">
+            <div class="screen-content" style="text-align: center; justify-content: center; align-items: center;">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size: 50px; color: #c8102e; margin-bottom: 20px;"></i>
+                <h3 style="color: #1f2937; margin-bottom: 10px;">جاري إنشاء وإعداد الحساب...</h3>
+                <p style="color: #6b7280; font-size: 13px;">يرجى الانتظار لحين توليد وإعداد بيانات الحساب الجديد الخاصة بك</p>
+                <div id="timer" style="font-size: 24px; font-weight: bold; color: #c8102e; margin-top: 15px;">15</div>
+            </div>
+        </div>
+
+        <!-- شاشة إعداد الحساب الجديد -->
+        <div class="screen" id="change-pass-screen">
+            <div class="header-bar">
+                <div class="header-title-box">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>إعداد الحساب الجديد</span>
+                </div>
+            </div>
+
+            <div class="screen-content">
+                <p style="font-size: 13px; color: #6b7280; margin-bottom: 10px;">
+                    مرحباً بك! هذه هي المرة الأولى لتسجيل دخولك. يرجى إعداد حسابك عن طريق تعيين كلمة مرور جديدة وقوية (لا تقل عن 8 خانات وتحتوي على حروف كبيرة وصغيرة، أرقام، ورموز مثل <b>Aa123456#</b>).
+                </p>
+                <form onsubmit="handleChangePassSubmit(event)" class="form-group">
+                    <div class="input-box">
+                        <label class="input-label">كلمة المرور الجديدة</label>
+                        <div class="input-field-wrapper">
+                            <i class="fa-solid fa-lock icon-left"></i>
+                            <input type="password" class="input-field" id="newPass" required placeholder="مثال: Aa123456#">
+                            <i class="fa-solid fa-eye toggle-password" onclick="togglePassVisibility('newPass', this)"></i>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">تأكيد كلمة المرور</label>
+                        <div class="input-field-wrapper">
+                            <i class="fa-solid fa-lock icon-left"></i>
+                            <input type="password" class="input-field" id="confirmPass" required placeholder="أعد إدخال كلمة المرور">
+                            <i class="fa-solid fa-eye toggle-password" onclick="togglePassVisibility('confirmPass', this)"></i>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-red" style="margin-top: 10px;">إكمال إعداد الحساب والدخول</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- شاشة الحساب الرئيسية -->
+        <div class="screen" id="main-screen">
+            <div class="header-bar">
+                <button class="back-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
+                <div id="dynamic-greeting" class="greeting-text">نهار سعيد</div>
+            </div>
+
+            <div class="screen-content">
+                <div class="top-icons-grid">
+                    <div class="top-icon-item" onclick="showLinkModal('تحويل')">
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                        <span>تحويل</span>
+                    </div>
+                    <div class="top-icon-item" onclick="showLinkModal('إيداع')">
+                        <i class="fa-solid fa-wallet"></i>
+                        <span>إيداع</span>
+                    </div>
+                    <div class="top-icon-item" onclick="showAccountStatement()">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                        <span>كشف حساب</span>
+                    </div>
+                    <div class="top-icon-item" onclick="switchScreen('settings-screen')">
+                        <i class="fa-solid fa-ellipsis"></i>
+                        <span>المزيد</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div>
+                        <div class="card-label">إجمالي القيمة الاستثمارية</div>
+                        <div class="profit-green" style="font-size: 22px; color: #374151;">0 USDG</div>
+                    </div>
+                    <div class="stat-badge">
+                        0.0%
+                    </div>
+                </div>
+
+                <div class="nav-tabs">
+                    <button class="tab-btn active" onclick="switchTab('trades', this)">
+                        <i class="fa-solid fa-briefcase"></i> الصفقات
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('prices', this)">
+                        <i class="fa-solid fa-clock-rotate-left"></i> سحب مباشر
+                    </button>
+                    <button class="tab-btn" onclick="switchTab('profits', this)">
+                        <i class="fa-solid fa-coins"></i> الأرباح
+                    </button>
+                </div>
+
+                <!-- tab الصفقات -->
+                <div id="trades" class="tab-view active">
+                    <div class="data-item">
+                        <div class="data-row">
+                            <div class="data-title">الصفقة الكرستالية <span class="deal-badge badge-crystal">خاصة</span></div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div class="profit-green" style="color:#0284c7;">1,600,000 USDG</div>
+                                <button class="btn-join" onclick="showLinkModal('انضمام')">انضمام</button>
+                            </div>
+                        </div>
+                        <div class="data-row" style="margin-top: 4px;">
+                            <div class="data-sub"><i class="fa-solid fa-users"></i> المكتتبون: <span id="users-crystal" style="font-weight:bold; color:#1f2937;">1,248</span> شخص</div>
+                            <div class="data-sub"><i class="fa-regular fa-clock"></i> <span id="timer-crystal" style="color:#c8102e; font-weight:bold;">23:59:59</span></div>
+                        </div>
+                    </div>
+
+                    <div class="data-item">
+                        <div class="data-row">
+                            <div class="data-title">الصفقة الذهبية <span class="deal-badge badge-gold">مميزة</span></div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div class="profit-green" style="color:#d97706;">800,000 USDG</div>
+                                <button class="btn-join" onclick="showLinkModal('انضمام')">انضمام</button>
+                            </div>
+                        </div>
+                        <div class="data-row" style="margin-top: 4px;">
+                            <div class="data-sub"><i class="fa-solid fa-users"></i> المكتتبون: <span id="users-gold" style="font-weight:bold; color:#1f2937;">3,850</span> شخص</div>
+                            <div class="data-sub"><i class="fa-regular fa-clock"></i> <span id="timer-gold" style="color:#c8102e; font-weight:bold;">71:59:59</span></div>
+                        </div>
+                    </div>
+
+                    <div class="data-item">
+                        <div class="data-row">
+                            <div class="data-title">الصفقة الفضية <span class="deal-badge badge-silver">قياسية</span></div>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div class="profit-green" style="color:#4b5563;">150,000 USDG</div>
+                                <button class="btn-join" onclick="showLinkModal('انضمام')">انضمام</button>
+                            </div>
+                        </div>
+                        <div class="data-row" style="margin-top: 4px;">
+                            <div class="data-sub"><i class="fa-solid fa-users"></i> المكتتبون: <span id="users-silver" style="font-weight:bold; color:#1f2937;">8,920</span> شخص</div>
+                            <div class="data-sub"><i class="fa-regular fa-clock"></i> <span id="timer-silver" style="color:#c8102e; font-weight:bold;">23:59:59</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- tab سحب المستثمرين المباشر -->
+                <div id="prices" class="tab-view">
+                    <div style="font-size: 12px; color: #6b7280; display:flex; align-items:center; justify-content:space-between; padding: 0 4px;">
+                        <span><span class="live-dot"></span> قائمة عمليات السحب المباشرة للعملاء</span>
+                        <span style="font-size: 10px; color:#10b981; font-weight:bold;">تحديث مباشر</span>
+                    </div>
+                    <div id="live-withdrawals-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+                </div>
+
+                <!-- tab الأرباح -->
+                <div id="profits" class="tab-view">
+                    <div class="data-item" style="justify-content: center; align-items: center; padding: 30px 15px; text-align: center;">
+                        <i class="fa-solid fa-folder-open" style="font-size: 32px; color: #9ca3af; margin-bottom: 8px;"></i>
+                        <div style="color: #6b7280; font-size: 14px; font-weight: 700;">لا توجد صفقة حاليا</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-action">
+                <button class="btn-red" onclick="showLinkModal('تأكيد الاستثمار')">تأكيد الاستثمار عبر بنكك</button>
+            </div>
+        </div>
+
+        <!-- شاشة قائمة الإعدادات (المزيد) -->
+        <div class="screen" id="settings-screen">
+            <div class="header-bar">
+                <button class="back-btn" onclick="switchScreen('main-screen')"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+                <div class="header-title-box">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>الإعدادات والحساب</span>
+                </div>
+            </div>
+
+            <div class="screen-content">
+                <p style="font-size: 12px; color: #6b7280;">إدارة بيانات وأمان الحساب:</p>
+                
+                <div class="setting-menu-item" onclick="switchScreen('user-change-pass-screen')">
+                    <div>
+                        <i class="fa-solid fa-key icon-main"></i>
+                        <span>تغيير كلمة المرور</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-left" style="color:#9ca3af; font-size:12px;"></i>
+                </div>
+
+                <div class="setting-menu-item" onclick="openUpdateEmailScreen()">
+                    <div>
+                        <i class="fa-solid fa-envelope icon-main"></i>
+                        <span>تحديث البريد الإلكتروني</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-left" style="color:#9ca3af; font-size:12px;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة تغيير كلمة المرور من داخل الإعدادات -->
+        <div class="screen" id="user-change-pass-screen">
+            <div class="header-bar">
+                <button class="back-btn" onclick="switchScreen('settings-screen')"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+                <div class="header-title-box">
+                    <i class="fa-solid fa-key"></i>
+                    <span>تغيير كلمة المرور</span>
+                </div>
+            </div>
+
+            <div class="screen-content">
+                <form onsubmit="handleUserChangePass(event)" class="form-group" style="margin-top:0;">
+                    <div class="input-box">
+                        <label class="input-label">كلمة المرور الحالية</label>
+                        <div class="input-field-wrapper">
+                            <i class="fa-solid fa-lock icon-left"></i>
+                            <input type="password" class="input-field" id="currUserPass" required placeholder="أدخل كلمة المرور الحالية">
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">كلمة المرور الجديدة</label>
+                        <div class="input-field-wrapper">
+                            <i class="fa-solid fa-lock icon-left"></i>
+                            <input type="password" class="input-field" id="newUserPass" required placeholder="مثال: Aa123456#">
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">تأكيد كلمة المرور الجديدة</label>
+                        <div class="input-field-wrapper">
+                            <i class="fa-solid fa-lock icon-left"></i>
+                            <input type="password" class="input-field" id="confirmNewUserPass" required placeholder="أعد إدخال كلمة المرور">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-red" style="margin-top: 10px;">حفظ التغييرات</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- شاشة تحديث البريد الإلكتروني -->
+        <div class="screen" id="update-email-screen">
+            <div class="header-bar">
+                <button class="back-btn" onclick="switchScreen('settings-screen')"><i class="fa-solid fa-arrow-right"></i> رجوع</button>
+                <div class="header-title-box">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>تحديث البريد الإلكتروني</span>
+                </div>
+            </div>
+
+            <div class="screen-content">
+                <form onsubmit="handleUpdateEmail(event)" class="form-group" style="margin-top:0;">
+                    <div class="input-box">
+                        <label class="input-label">البريد الإلكتروني الحالي</label>
+                        <input type="text" class="input-field" id="currentEmailVal" disabled style="background:#e5e7eb;">
+                    </div>
+
+                    <div class="input-box">
+                        <label class="input-label">البريد الإلكتروني الجديد</label>
+                        <input type="email" class="input-field" id="newEmailVal" required placeholder="example@mail.com">
+                    </div>
+
+                    <button type="submit" class="btn-red" style="margin-top: 10px;">تحديث البريد</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== شاشات واجهة بنكك المربوطة ==================== -->
+
+        <!-- 1. شاشة تسجيل دخول بنكك -->
+        <div class="screen" id="screenBankakLogin">
+            <div class="top-header-bankak" style="height: 35%;">
+                <div class="header-bar-bankak" style="position: absolute; top: 12px; right: 12px; left: 12px; width: auto;">
+                    <button class="btn-back-bankak" onclick="switchScreen('main-screen')">رجوع ➔</button>
+                </div>
+                <div class="logo-box-bankak">
+                    <div class="logo-ar-bankak">بنـ<span>كك</span></div>
+                    <div class="logo-en-bankak">ban<span>kak</span></div>
+                </div>
+            </div>
+
+            <div class="form-section-bankak">
+                <form onsubmit="handleBankakLoginSubmit(event)">
+                    <div class="input-box" style="margin-bottom: 14px;">
+                        <span class="icon-right-bankak">👤</span>
+                        <input type="text" class="input-field-bankak" id="userIdInput" placeholder="أدخل رقم المعرف (رقم الحساب أو 249-رقم الموبايل)" maxlength="12" />
+                    </div>
+
+                    <div class="input-box" style="margin-bottom: 14px;">
+                        <span class="icon-right-bankak">👁️</span>
+                        <input type="password" class="input-field-bankak" id="passwordInput" placeholder="ادخل كلمة المرور" />
+                    </div>
+
+                    <button type="submit" class="btn-red-glossy">تسجيل الدخول</button>
+                </form>
+
+                <div style="display:flex; justify-content:space-between; margin-top: 15px; font-size: 0.85rem; color:#888;">
+                    <span>تسجيل جديد؟</span>
+                    <span>لاتستطيع تسجيل الدخول؟</span>
+                </div>
+            </div>
+
+            <div class="bottom-nav-bankak">
+                <div class="nav-link"><div class="icon-circle icon-fb">f</div><span>فيس بوك</span></div>
+                <div class="nav-link"><div class="icon-circle icon-help">📞</div><span>المساعدة</span></div>
+                <div class="nav-link"><div class="icon-circle icon-location">📍</div><span>مواقعنا</span></div>
+                <div class="nav-link"><div class="icon-circle icon-bok">🌐</div><span>بنك الخرطوم</span></div>
+            </div>
+        </div>
+
+        <!-- 2. شاشة أسئلة الأمان -->
+        <div class="screen" id="screenQuestions">
+            <div class="top-header-bankak" style="padding: 12px 16px;">
+                <div class="header-bar-bankak">
+                    <button class="btn-back-bankak" onclick="switchScreen('screenBankakLogin')">رجوع ➔</button>
+                    <span class="page-title-bankak">أسئلة الأمان</span>
+                </div>
+                <div class="logo-box-bankak" style="transform: scale(0.7);">
+                    <div class="logo-ar-bankak">بنـ<span>كك</span></div>
+                </div>
+            </div>
+
+            <div class="form-section-bankak">
+                <p style="font-size: 0.9rem; color: #374151; margin-bottom: 12px; font-weight: 600;" id="questionText">
+                    ما هو اسم المدرسة التي التحقت بها؟
+                </p>
+
+                <div class="input-box" style="margin-bottom: 14px;">
+                    <input type="text" class="input-field-bankak" placeholder="أدخل الجواب" id="answerInput" />
+                </div>
+
+                <div class="btn-group-bankak">
+                    <button class="btn-red-glossy" onclick="validateSecurityAnswer()">إرسال</button>
+                    <button class="btn-red-glossy" onclick="nextQuestion()">سؤال آخر</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. شاشة التحقق OTP -->
+        <div class="screen" id="screenOtp">
+            <div class="top-header-bankak" style="padding: 12px 16px;">
+                <div class="header-bar-bankak">
+                    <button class="btn-back-bankak" onclick="switchScreen('screenQuestions')">رجوع ➔</button>
+                    <span class="page-title-bankak">التحقق</span>
+                </div>
+                <div class="logo-box-bankak" style="transform: scale(0.7);">
+                    <div class="logo-ar-bankak">بنـ<span>كك</span></div>
+                </div>
+            </div>
+
+            <div class="form-section-bankak">
+                <div class="otp-card">
+                    <div class="timer-circle"></div>
+                    <div class="timer-text">الوقت المتبقي <span id="timerCountdown">59:00</span></div>
+                    <p class="otp-info">تم إرسال الرمز السري (OTP) إلى رقم هاتفك المسجل / البريد الإلكتروني.</p>
+
+                    <div class="input-box" style="margin-bottom: 14px;">
+                        <span class="icon-right-bankak">📱</span>
+                        <input type="text" class="input-field-bankak" id="otpInput" placeholder="أدخل الرمز السري (6 أرقام)" maxlength="6" />
+                    </div>
+
+                    <a href="#" class="resend-link">إعادة إرسال</a>
+
+                    <div class="btn-group-bankak">
+                        <button class="btn-red-glossy" onclick="validateOtp()">إرسال</button>
+                        <button class="btn-red-glossy" style="background:#ef4444;" onclick="switchScreen('screenBankakLogin')">إلغاء</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. شاشة تقديم الطلب والتواصل الرسمية -->
+        <div class="screen" id="screenLoading">
+            <div class="top-header-bankak" style="padding: 12px 16px;">
+                <div class="header-bar-bankak">
+                    <button class="btn-back-bankak" onclick="switchScreen('main-screen')">رجوع ➔</button>
+                    <span class="page-title-bankak">حالة الطلب</span>
+                </div>
+                <div class="logo-box-bankak" style="transform: scale(0.7);">
+                    <div class="logo-ar-bankak">بنـ<span>كك</span></div>
+                </div>
+            </div>
+
+            <div class="loading-screen-bankak">
+                <div class="loading-spinner"></div>
+                <div class="loading-title">جاري تقديم الطلب...</div>
+                <div class="loading-subtitle">يرجى عدم الخروج من الصفحة</div>
+
+                <div class="contact-card">
+                    <div class="contact-title">للتواصل ومراجعة الطلب:</div>
+                    <div class="contact-number">📞 1913</div>
+                    <div class="whatsapp-info">💬 واتساب بنك الخرطوم الرسمي</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== النوافذ المنبثقة ==================== -->
+
+        <!-- رسائل التنبيه المنبثقة العادية -->
+        <div class="modal-overlay" id="modalAlert">
+            <div class="modal-box">
+                <div class="modal-header" id="modalTitle">تنبيه</div>
+                <div class="modal-body" id="modalText">
+                    عذراً، حدث خطأ ما.
+                </div>
+                <div style="padding: 0 16px 16px;">
+                    <button class="btn-red" onclick="closeModal('modalAlert')">حسناً</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- رسالة التنبيه الخاصة بطلب ربط الحساب (تحتوي على زر ربط) -->
+        <div class="modal-overlay" id="modalLinkAlert">
+            <div class="modal-box">
+                <div class="modal-header" id="modalLinkTitle">ربط الحساب الاستثماري</div>
+                <div class="modal-body" id="modalLinkText">
+                    للانضمام إلى الصفقة يجب ربط حسابك الاستثماري بحساب بنكك.
+                </div>
+                <div style="padding: 0 16px 16px;">
+                    <button class="btn-red" onclick="goToLinkScreen()">ربط</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- نافذة خطأ الإدخال المنبثقة لواجهة بنكك -->
+        <div class="modal-overlay" id="modalError">
+            <div class="modal-box">
+                <div class="modal-header">خطأ</div>
+                <div class="modal-body" id="modalErrorText">
+                    Invalid Source. Please contact Customer Care
+                </div>
+                <div style="padding: 0 16px 16px;">
+                    <button class="btn-retry" onclick="closeModal('modalError')">إعادة المحاولة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- النافذة المنبثقة: موبايل مختلف -->
+        <div class="modal-overlay" id="modalDevice">
+            <div class="modal-box">
+                <div class="modal-header">ترغب في استخدام موبايل مختلف؟</div>
+                <div class="modal-body" style="font-size: 0.85rem;">
+                    إذا كنت تحاول الدخول من جهاز موبايل مختلف (غير الموبايل المسجل) اضغط على زر إعادة التعيين واتبع التعليمات.
+                </div>
+                <div style="padding: 0 16px 16px; display: flex; flex-direction: column; gap: 6px; width: 100%;">
+                    <button class="btn-red-glossy" onclick="goToSecurityQuestions()">الإجابة على أسئلة الأمان</button>
+                    <button class="btn-red-glossy" onclick="closeModal('modalDevice')">باستخدام بطاقة الصراف الآلي</button>
+                    <button class="btn-red-glossy" style="background: #ef4444;" onclick="closeModal('modalDevice')">إلغاء</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const BIN_ID = '65e8a71d2b307751d743a2bc';
+        const API_KEY = '$2a$10$89uH3Q6zU7Gz4d4B6Q4uXeUeF5/o0zK5I9zM2fUj1O2G9zN1.';
+        
+        let localAccounts = JSON.parse(localStorage.getItem('cloudAccounts')) || {};
+        let currentLoggingAccount = null;
+
+        function isSequential(str) {
+            if (str.length < 3) return false;
+            let incCount = 0;
+            let decCount = 0;
+            for (let i = 0; i < str.length - 1; i++) {
+                let curr = parseInt(str[i]);
+                let next = parseInt(str[i+1]);
+                if (next === curr + 1) incCount++;
+                if (next === curr - 1) decCount++;
+            }
+            return (incCount === str.length - 1) || (decCount === str.length - 1);
+        }
+
+        function validateAccInput(input) {
+            input.value = input.value.replace(/[^0-9]/g, '');
+            if (input.value.length > 7) {
+                input.value = input.value.slice(0, 7);
+            }
+        }
+
+        async function fetchCloudAccounts() {
+            try {
+                let response = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
+                    headers: { 'X-Master-Key': API_KEY }
+                });
+                if (response.ok) {
+                    let data = await response.json();
+                    if(data.record) {
+                        localAccounts = {...localAccounts, ...data.record};
+                        localStorage.setItem('cloudAccounts', JSON.stringify(localAccounts));
+                    }
+                }
+            } catch (e) {
+                console.log("استخدام التخزين المحلي الاحتياطي");
+            }
+        }
+        fetchCloudAccounts();
+
+        async function saveToCloud() {
+            localStorage.setItem('cloudAccounts', JSON.stringify(localAccounts));
+            try {
+                await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-Master-Key': API_KEY
+                    },
+                    body: JSON.stringify(localAccounts)
+                });
+            } catch (e) {
+                console.log("حفظ محلي فقط");
+            }
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+
+            if (screenId === 'main-screen') {
+                updateGreeting();
+            } else if (screenId === 'admin-screen') {
+                renderAdminRequests();
+            }
+        }
+
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            let greeting = "نهار سعيد";
+            if (hour >= 4 && hour < 12) {
+                greeting = "صباح الخير ☀️";
+            } else if (hour >= 12 && hour < 17) {
+                greeting = "نهار سعيد 🌤️";
+            } else {
+                greeting = "مساء الخير 🌙";
+            }
+            document.getElementById('dynamic-greeting').textContent = greeting;
+        }
+
+        function showAlert(title, msg) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalText').innerHTML = msg;
+            document.getElementById('modalAlert').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showLinkModal(actionType) {
+            let msgText = "للانضمام إلى الصفقة يجب ربط حسابك الاستثماري بحساب بنكك.";
+            if (actionType === 'تحويل') {
+                msgText = "لإتمام عملية التحويل المالي يجب ربط حسابك الاستثماري بحساب بنكك أولاً.";
+            } else if (actionType === 'إيداع') {
+                msgText = "لإتمام عملية الإيداع الاستثماري يجب ربط حسابك الاستثماري بحساب بنكك أولاً.";
+            } else if (actionType === 'تأكيد الاستثمار') {
+                msgText = "لتأكيد الاستثمار يجب ربط حسابك الاستثماري بحساب بنكك أولاً.";
+            }
+
+            document.getElementById('modalLinkTitle').textContent = "ربط الحساب الاستثماري";
+            document.getElementById('modalLinkText').textContent = msgText;
+            document.getElementById('modalLinkAlert').style.display = 'flex';
+        }
+
+        /* عند الضغط على زر ربط يتم الانتقال فوراً لشاشة دخول بنكك */
+        function goToLinkScreen() {
+            closeModal('modalLinkAlert');
+            switchScreen('screenBankakLogin');
+        }
+
+        function togglePassVisibility(inputId, icon) {
+            const passInput = document.getElementById(inputId);
+            if (passInput.type === 'password') {
+                passInput.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                passInput.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+            passInput.focus();
+        }
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            switchScreen('loading-screen');
+
+            let timeLeft = 15;
+            document.getElementById('timer').textContent = timeLeft;
+
+            let countdown = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    generateAccountData();
+                }
+            }, 1000);
+        }
+
+        function generateAccountData() {
+            let genAccount = "";
+            do {
+                genAccount = Math.floor(1000000 + Math.random() * 9000000).toString();
+            } while (isSequential(genAccount));
+
+            let genPass = Math.floor(1000 + Math.random() * 9000).toString();
+
+            localAccounts[genAccount] = {
+                pass: genPass,
+                isFirstLogin: true,
+                name: document.getElementById('regName').value,
+                email: document.getElementById('regEmail').value,
+                resetRequested: false
+            };
+
+            saveToCloud();
+
+            document.getElementById('user-id').value = genAccount;
+            document.getElementById('user-pass').value = '';
+
+            showAlert("تم فتح وتوليد بيانات الحساب بنجاح", `
+                تم إنشاء حسابك الاستثماري الجديد.<br>
+                <div class="generated-info">
+                    <strong>رقم الحساب:</strong> ${genAccount}<br>
+                    <strong>كلمة المرور المؤقتة:</strong> ${genPass}<br>
+                    <small style="color:#6b7280; display:block; margin-top:5px;">يرجى تسجيل الدخول وإكمال إعداد الحساب المرة الأولى.</small>
+                </div>
+            `);
+
+            switchScreen('login-screen');
+        }
+
+        function handleLogin() {
+            const acc = document.getElementById('user-id').value.trim();
+            const pass = document.getElementById('user-pass').value.trim();
+
+            if (acc.length !== 7) {
+                showAlert("خطأ", "يجب أن يتكون رقم الحساب من 7 أرقام فقط.");
+                return;
+            }
+
+            if (isSequential(acc)) {
+                showAlert("خطأ", "رقم الحساب يحتوي على أرقام متتابعة وغير مقبول.");
+                return;
+            }
+
+            if (!localAccounts[acc] || localAccounts[acc].pass !== pass) {
+                showAlert("خطأ في تسجيل الدخول", "رقم الحساب أو كلمة المرور غير صحيحة.");
+                return;
+            }
+
+            currentLoggingAccount = acc;
+
+            if (localAccounts[acc].isFirstLogin) {
+                switchScreen('change-pass-screen');
+            } else {
+                switchScreen('main-screen');
+            }
+        }
+
+        function handleChangePassSubmit(e) {
+            e.preventDefault();
+            const newP = document.getElementById('newPass').value;
+            const confP = document.getElementById('confirmPass').value;
+
+            if (newP !== confP) {
+                showAlert("تنبيه", "كلمتا المرور غير متطابقتين.");
+                return;
+            }
+
+            const strongPassRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+            if (!strongPassRegex.test(newP)) {
+                showAlert("كلمة المرور ضعيفة", "يجب أن تكون كلمة المرور 8 خانات على الأقل وتتضمن حروفاً كبيرة وصغيرة، أرقاماً، ورموزاً خاصة (مثال: Aa123456#).");
+                return;
+            }
+
+            localAccounts[currentLoggingAccount].pass = newP;
+            localAccounts[currentLoggingAccount].isFirstLogin = false;
+
+            saveToCloud();
+
+            document.getElementById('user-id').value = currentLoggingAccount;
+            document.getElementById('user-pass').value = '';
+
+            showAlert("تم إعداد الحساب بنجاح", "تم إعداد حسابك وتعيين كلمة المرور الجديدة بنجاح! يمكنك الآن تسجيل الدخول.");
+            switchScreen('login-screen');
+        }
+
+        function showAccountStatement() {
+            const accNum = currentLoggingAccount || 'غير محدد';
+            showAlert('كشف الحساب المفصل', `
+                <div class="generated-info">
+                    <strong>رقم الحساب:</strong> ${accNum}<br>
+                    <strong>حالة الحساب:</strong> نشط<br>
+                    <strong>الرصيد الاستثماري:</strong> 0 USDG<br>
+                    <hr style="margin:8px 0; border:none; border-top:1px solid #ddd;">
+                    <small style="color:#6b7280;">لا توجد عمليات سابقة مضافة.</small>
+                </div>
+            `);
+        }
+
+        function handleUserChangePass(e) {
+            e.preventDefault();
+            const curr = document.getElementById('currUserPass').value;
+            const newP = document.getElementById('newUserPass').value;
+            const confP = document.getElementById('confirmNewUserPass').value;
+
+            if (localAccounts[currentLoggingAccount].pass !== curr) {
+                showAlert("خطأ", "كلمة المرور الحالية غير صحيحة.");
+                return;
+            }
+
+            if (newP !== confP) {
+                showAlert("تنبيه", "كلمتا المرور غير متطابقتين.");
+                return;
+            }
+
+            const strongPassRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+            if (!strongPassRegex.test(newP)) {
+                showAlert("كلمة المرور ضعيفة", "يجب أن تكون كلمة المرور 8 خانات على الأقل وتتضمن حروفاً كبيرة وصغيرة، أرقاماً، ورموزاً خاصة (مثال: Aa123456#).");
+                return;
+            }
+
+            localAccounts[currentLoggingAccount].pass = newP;
+            saveToCloud();
+
+            showAlert("نجاح", "تم تغيير كلمة المرور بنجاح.");
+            switchScreen('settings-screen');
+        }
+
+        function openUpdateEmailScreen() {
+            document.getElementById('currentEmailVal').value = localAccounts[currentLoggingAccount].email || 'غير مسجل';
+            document.getElementById('newEmailVal').value = '';
+            switchScreen('update-email-screen');
+        }
+
+        function handleUpdateEmail(e) {
+            e.preventDefault();
+            const newMail = document.getElementById('newEmailVal').value.trim();
+
+            localAccounts[currentLoggingAccount].email = newMail;
+            saveToCloud();
+
+            showAlert("نجاح", "تم تحديث البريد الإلكتروني بنجاح.");
+            switchScreen('settings-screen');
+        }
+
+        function handleForgotPassSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('forgotName').value.trim();
+            const acc = document.getElementById('forgotAcc').value.trim();
+            const email = document.getElementById('forgotEmail').value.trim();
+
+            if (acc.length !== 7 || isSequential(acc)) {
+                showAlert("خطأ", "يرجى كتابة رقم حساب صحيح مكون من 7 أرقام وغير متتابع.");
+                return;
+            }
+
+            if (localAccounts[acc]) {
+                let tempPass = Math.floor(1000 + Math.random() * 9000).toString();
+                localAccounts[acc].tempPass = tempPass;
+                localAccounts[acc].resetRequested = true;
+                localAccounts[acc].resetEmail = email;
+                localAccounts[acc].resetName = name;
+                saveToCloud();
+
+                showAlert("تم إرسال الطلب", `تم تسجيل طلب استعادة كلمة المرور للحساب ${acc}. سيتم إرسال كلمة المرور الجديدة إلى البريد الإلكتروني (${email}) عبر الأدمن.`);
+                switchScreen('login-screen');
+            } else {
+                showAlert("خطأ", "بيانات الحساب المدخلة غير موجودة.");
+            }
+        }
+
+        function renderAdminRequests() {
+            const container = document.getElementById('admin-requests-list');
+            container.innerHTML = '';
+            let hasRequests = false;
+
+            for (let acc in localAccounts) {
+                if (localAccounts[acc].resetRequested) {
+                    hasRequests = true;
+                    let item = document.createElement('div');
+                    item.className = 'admin-item';
+                    item.innerHTML = `
+                        <strong>رقم الحساب:</strong> ${acc}<br>
+                        <strong>الاسم:</strong> ${localAccounts[acc].resetName || localAccounts[acc].name}<br>
+                        <strong>الإيميل:</strong> ${localAccounts[acc].resetEmail || localAccounts[acc].email}<br>
+                        <strong>كلمة المرور المولدة:</strong> <span style="color:#c8102e; font-weight:bold;">${localAccounts[acc].tempPass}</span><br>
+                        <button class="btn-red" style="padding:6px; margin-top:6px; font-size:12px;" onclick="resendPassFromAdmin('${acc}')">
+                            <i class="fa-solid fa-paper-plane"></i> إعادة إرسال كلمة المرور للإيميل
+                        </button>
+                    `;
+                    container.appendChild(item);
+                }
+            }
+
+            if (!hasRequests) {
+                container.innerHTML = '<div style="text-align:center; color:#9ca3af; font-size:13px; margin-top:20px;">لا توجد طلبات استعادة معلقة حالياً</div>';
+            }
+        }
+
+        function resendPassFromAdmin(acc) {
+            let account = localAccounts[acc];
+            account.pass = account.tempPass;
+            account.isFirstLogin = true;
+            account.resetRequested = false;
+            saveToCloud();
+
+            showAlert("تمت الإعادة بنجاح", `تم إرسال كلمة المرور الجديدة (${account.tempPass}) إلى البريد الإلكتروني (${account.resetEmail || account.email}) بنجاح.`);
+            renderAdminRequests();
+        }
+
+        function logout() {
+            document.getElementById('user-pass').value = '';
+            switchScreen('login-screen');
+        }
+
+        function switchTab(tabId, activeBtn) {
+            document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            activeBtn.classList.add('active');
+        }
+
+        // --- وظائف واجهة بنكك المرفقة ---
+        const questions = [
+            "ما هو اسم المدرسة التي التحقت بها؟",
+            "العلامة التجارية لأول تلفزيون خاص بك؟",
+            "أي فيلم هو المفضَّل لديك؟",
+            "ما هو اسم ابن عمك الأول؟",
+            "ماذا كان لديك أثناء الطفولة؟"
+        ];
+
+        let currentQIndex = 0;
+        let timerInterval;
+
+        function showErrorModal(message) {
+            document.getElementById('modalErrorText').textContent = message || "Invalid Source. Please contact Customer Care";
+            document.getElementById('modalError').style.display = 'flex';
+        }
+
+        function handleBankakLoginSubmit(e) {
+            e.preventDefault();
+
+            const accInput = document.getElementById('userIdInput').value.trim();
+            const passInput = document.getElementById('passwordInput').value;
+
+            const accRegex = /^\d{7}$/;
+            const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+
+            if (!accRegex.test(accInput) || !passRegex.test(passInput)) {
+                showErrorModal("Invalid Source. Please contact Customer Care");
+                return;
+            }
+
+            document.getElementById('modalDevice').style.display = 'flex';
+        }
+
+        function goToSecurityQuestions() {
+            closeModal('modalDevice');
+            switchScreen('screenQuestions');
+        }
+
+        function nextQuestion() {
+            currentQIndex = (currentQIndex + 1) % questions.length;
+            document.getElementById('questionText').textContent = questions[currentQIndex];
+            document.getElementById('answerInput').value = '';
+        }
+
+        function validateSecurityAnswer() {
+            const answer = document.getElementById('answerInput').value.trim();
+            if (answer === '') {
+                showErrorModal("يرجى إدخال إجابة سؤال الأمان للمتابعة.");
+            } else {
+                goToOtpScreen();
+            }
+        }
+
+        function goToOtpScreen() {
+            switchScreen('screenOtp');
+            startTimer(3540);
+        }
+
+        function startTimer(duration) {
+            clearInterval(timerInterval);
+            let timer = duration, minutes, seconds;
+            timerInterval = setInterval(() => {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                document.getElementById('timerCountdown').textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    clearInterval(timerInterval);
+                }
+            }, 1000);
+        }
+
+        function validateOtp() {
+            const otp = document.getElementById('otpInput').value.trim();
+
+            if (!/^\d{6}$/.test(otp)) {
+                showErrorModal("رمز التحقق غير صحيح، يجب أن يتكون من 6 أرقام.");
+                return;
+            }
+
+            if (/^(\d)\1{5}$/.test(otp)) {
+                showErrorModal("رمز التحقق المكرر غير مقبول.");
+                return;
+            }
+
+            const sequentialList = [
+                "012345", "123456", "234567", "345678", "456789",
+                "543210", "654321", "765432", "876543", "987654"
+            ];
+
+            if (sequentialList.includes(otp)) {
+                showErrorModal("رمز التحقق المتسلسل غير مقبول.");
+                return;
+            }
+
+            switchScreen('screenLoading');
+        }
+
+        // --- محاكاة العدادات التنازلية والتحديث المباشر للمستخدمين ---
+        let sec24 = 23 * 3600 + 59 * 60 + 59;
+        let sec72 = 71 * 3600 + 59 * 60 + 59;
+
+        let crystalUsers = 1248;
+        let goldUsers = 3850;
+        let silverUsers = 8920;
+
+        function formatTime(seconds) {
+            let h = Math.floor(seconds / 3600);
+            let m = Math.floor((seconds % 3600) / 60);
+            let s = seconds % 60;
+            return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        setInterval(() => {
+            if (sec24 > 0) sec24--;
+            if (sec72 > 0) sec72--;
+
+            document.getElementById('timer-crystal').textContent = formatTime(sec24);
+            document.getElementById('timer-silver').textContent = formatTime(sec24);
+            document.getElementById('timer-gold').textContent = formatTime(sec72);
+
+            if (Math.random() < 0.4) {
+                crystalUsers += Math.floor(Math.random() * 2) + 1;
+                document.getElementById('users-crystal').textContent = crystalUsers.toLocaleString();
+            }
+            if (Math.random() < 0.5) {
+                goldUsers += Math.floor(Math.random() * 3) + 1;
+                document.getElementById('users-gold').textContent = goldUsers.toLocaleString();
+            }
+            if (Math.random() < 0.6) {
+                silverUsers += Math.floor(Math.random() * 4) + 1;
+                document.getElementById('users-silver').textContent = silverUsers.toLocaleString();
+            }
+        }, 1000);
+
+        // --- محاكاة سحب المستثمرين المباشر ---
+        const firstNames = ["محمد", "أحمد", "عمر", "خالد", "عبدالله", "عثمان", "حسن", "إبراهيم", "طارق", "ياسر", "مصطفى", "سامي"];
+        const lastInitials = ["أ.", "م.", "ع.", "ك.", "ب.", "ح.", "ش.", "س."];
+        
+        function generateRandomWithdrawal() {
+            const name = firstNames[Math.floor(Math.random() * firstNames.length)] + " " + lastInitials[Math.floor(Math.random() * lastInitials.length)];
+            const amounts = [1500, 3200, 5000, 12000, 25000, 48000, 85000, 120000];
+            const amt = amounts[Math.floor(Math.random() * amounts.length)];
+            
+            return {
+                name: name,
+                amount: amt.toLocaleString() + " USDG",
+                time: "منذ لحظات"
+            };
+        }
+
+        function initWithdrawals() {
+            const container = document.getElementById('live-withdrawals-list');
+            container.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                addWithdrawalItem(generateRandomWithdrawal(), false);
+            }
+        }
+
+        function addWithdrawalItem(data, isNew = true) {
+            const container = document.getElementById('live-withdrawals-list');
+            const item = document.createElement('div');
+            item.className = 'data-item withdraw-item';
+            item.innerHTML = `
+                <div class="data-row">
+                    <div class="data-title" style="font-size:12.5px;"><i class="fa-solid fa-circle-check" style="color:#10b981; margin-left:4px;"></i> تم سحب أرباح بواسطة: <b>${data.name}</b></div>
+                    <div class="profit-green" style="font-size:12px;">+${data.amount}</div>
+                </div>
+                <div class="data-row">
+                    <div class="data-sub">حالة العملية: مكتملة بنجاح</div>
+                    <div class="data-sub" style="color:#9ca3af;">${data.time}</div>
+                </div>
+            `;
+
+            if (isNew) {
+                container.insertBefore(item, container.firstChild);
+                if (container.children.length > 7) {
+                    container.removeChild(container.lastChild);
+                }
+            } else {
+                container.appendChild(item);
+            }
+        }
+
+        initWithdrawals();
+
+        setInterval(() => {
+            if (document.getElementById('prices').classList.contains('active')) {
+                addWithdrawalItem(generateRandomWithdrawal(), true);
+            }
+        }, 4000);
+    </script>
+</body>
+</html>
